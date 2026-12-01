@@ -90,7 +90,7 @@ class ReportTests(unittest.TestCase):
                             (root / "build.zig.zon").read_text()).group(1)
         pins = []
         for path in (root / ".github/workflows").glob("*.yml"):
-            pins.extend(re.findall(r"uses: mlugg/setup-zig@[^\n]*\n\s*with:\n\s*version: \"([^\"]+)\"",
+            pins.extend(re.findall(r"uses: drawmeanelephant/zig-zouave@[^\n]*\n\s*with:\n\s*version: \"([^\"]+)\"",
                                    path.read_text()))
         self.assertTrue(pins)
         self.assertEqual(set(pins), {version})
